@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para Diana</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0; height: 100vh; overflow: hidden;
+            background-color: #fff0f5; /* Fondo rosado muy suave */
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* Contenedor de la carta */
+        .box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px; border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center; max-width: 500px;
+            z-index: 10; position: relative;
+        }
+
+        /* Corazones flotantes (Background animado) */
+        .floating-hearts {
+            position: absolute; width: 100%; height: 100%;
+            top: 0; left: 0; pointer-events: none; overflow: hidden;
+        }
+        .heart {
+            position: absolute; bottom: -20px;
+            color: #ff9ebd; /* Color pastel, no intenso */
+            opacity: 0.4;    /* Transparencia para no molestar */
+            animation: float linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-110vh) rotate(360deg); }
+        }
+
+        #carta { display: none; opacity: 0; transition: opacity 1.5s ease; }
+        .mensaje { font-size: 18px; color: #555; line-height: 1.7; }
+        input { padding: 12px; border-radius: 20px; border: 1px solid #ffb3d9; width: 70%; text-align: center; }
+        button { padding: 10px 25px; background: #ff758c; color: white; border: none; border-radius: 20px; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<!-- Fondo de corazones flotantes -->
+<div class="floating-hearts" id="hearts"></div>
+
+<div class="box" id="login">
+    <h2>¡Hola, mi vida! 💖</h2>
+    <p>Escribe tu nombre para abrir esta sorpresa:</p>
+    <input type="text" id="nombre" placeholder="Nombre...">
+    <br>
+    <button onclick="verificar()">Abrir</button>
+</div>
+
+<div class="box" id="carta">
+    <h1>¡Feliz Cumpleaños, Diana Caolina Vargas Linares!</h1>
+    <div class="mensaje">
+        <p>Hoy el mundo celebra tu vida, pero yo celebro tener la suerte de compartirla contigo. Eres luz en mis días y la persona que hace que todo sea más bonito.</p>
+        <p>Gracias por cada detalle, por tu apoyo incondicional y por enseñarme tanto. Espero que este año esté lleno de momentos inolvidables, muchos éxitos y, sobre todo, que sigamos construyendo nuestro camino juntos.</p>
+        <p>¡Te quiero muchísimo y te deseo el cumpleaños más feliz de todos!</p>
+    </div>
+    <p><strong>Tu lobito domesticado Robert</strong></p>
+</div>
+
+<script>
+    // Generar corazones flotantes
+    function crearCorazones() {
+        const container = document.getElementById('hearts');
+        for(let i = 0; i < 15; i++) {
+            let heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '♥';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            container.appendChild(heart);
+        }
+    }
+    crearCorazones();
+
+    function verificar() {
+        let nombre = document.getElementById('nombre').value;
+        if (nombre.toLowerCase() === "diana") {
+            document.getElementById('login').style.display = 'none';
+            let carta = document.getElementById('carta');
+            carta.style.display = 'block';
+            setTimeout(() => { carta.style.opacity = '1'; }, 50);
+        } else {
+            alert("LO SIENTO, SOLO ES PARA DIANA.");
+        }
+    }
+</script>
+
+</body>
+</html>
